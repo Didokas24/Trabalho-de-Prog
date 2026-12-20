@@ -1,4 +1,3 @@
-gestor=Gestor()
 while True: #Para poder repetir o menu até que o usuário escolha sair
     try:
         print("=" * 54)
