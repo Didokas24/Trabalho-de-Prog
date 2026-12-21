@@ -2,6 +2,10 @@ from gestorDados import GestorDados
 from meta import Meta
 
 
+def obter_nome_minusculas(pais):
+    return pais.get_nome().lower()
+
+
 class Gestor:
     def __init__(self, pasta_data="data"):
         self.lista_paises = []
@@ -24,7 +28,7 @@ class Gestor:
             return False, res3
 
         self.lista_paises = list(mapa_paises.values())
-        self.lista_paises.sort(key=lambda p: p.get_nome().lower())
+        self.lista_paises.sort(key=obter_nome_minusculas)
         return (
             True,
             f"Datasets carregados ({len(self.lista_paises)} paises; linhas: {res1}, {res2}, {res3}).",
@@ -32,7 +36,7 @@ class Gestor:
 
     def listar_paises(self):
         lista = list(self.lista_paises)
-        lista.sort(key=lambda p: p.get_nome().lower())
+        lista.sort(key=obter_nome_minusculas)
         return lista
 
     def procurar_pais(self, termo):

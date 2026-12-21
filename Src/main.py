@@ -1,6 +1,6 @@
 from gestor import Gestor
 
-gestor = Gestor("../data")
+gestor = Gestor("data")
 
 while True:
     print("=" * 54)
@@ -25,13 +25,16 @@ while True:
         continue
 
     if opcao == 1:
-        ok, msg = gestor.carregar_datasets()
+        msg = gestor.carregar_datasets()
         print(msg)
 
     elif opcao == 2:
-        for pais in gestor.listar_paises():
-            print(pais)
-
+        paises = gestor.listar_paises()
+        if len(paises) == 0:
+            print("Nenhum país carregado. Executa primeiro a opção 1.")
+        else:
+            for pais in paises: 
+                    print(pais)
     elif opcao == 3:
         pais = input("País: ")
         ano = int(input("Ano: "))

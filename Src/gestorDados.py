@@ -15,24 +15,31 @@ class GestorDados:
                 leitor = csv.reader(ficheiro)
                 next(leitor, None)
 
-                for linha in leitor:
+                for linha in leitor: 
                     if len(linha) < 4:
                         continue
 
                     nome = linha[0].strip()
                     codigo = linha[1].strip()
-                    ano_txt = int(linha[2].strip())
-                    valor_txt = float(linha[3].strip())
+                    ano_txt = linha[2].strip()
+                    valor_txt = linha[3].strip()
 
                     if nome == "" or ano_txt == "" or valor_txt == "":
                         continue
-                    chave = nome.lower()
-                    if chave not in paises:
-                        paises[chave] = Pais(nome, codigo)
-                    elif codigo != "" and paises[chave].get_codigo() == "":
-                        paises[chave].set_codigo(codigo)
 
-                    paises[chave].adicionar_valor(indicador, ano_txt, valor_txt)
+                    try:
+                        ano = int(float(ano_txt))
+                        valor = float(valor_txt)
+                    except ValueError:
+                        continue
+
+                    resposta = nome.lower()
+                    if resposta not in paises:
+                        paises[resposta] = Pais(nome, codigo)
+                    elif codigo != "" and paises[resposta].get_codigo() == "":
+                        paises[resposta].set_codigo(codigo)
+
+                    paises[resposta].adicionar_valor(indicador, ano, valor)
                     total = total + 1
 
             return True, total
