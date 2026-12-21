@@ -21,25 +21,18 @@ class GestorDados:
 
                     nome = linha[0].strip()
                     codigo = linha[1].strip()
-                    ano_txt = linha[2].strip()
-                    valor_txt = linha[3].strip()
+                    ano_txt = int(linha[2].strip())
+                    valor_txt = float(linha[3].strip())
 
                     if nome == "" or ano_txt == "" or valor_txt == "":
                         continue
-
-                    try:
-                        ano = int(float(ano_txt))
-                        valor = float(valor_txt)
-                    except ValueError:
-                        continue
-
                     chave = nome.lower()
                     if chave not in paises:
                         paises[chave] = Pais(nome, codigo)
                     elif codigo != "" and paises[chave].get_codigo() == "":
                         paises[chave].set_codigo(codigo)
 
-                    paises[chave].adicionar_valor(indicador, ano, valor)
+                    paises[chave].adicionar_valor(indicador, ano_txt, valor_txt)
                     total = total + 1
 
             return True, total
