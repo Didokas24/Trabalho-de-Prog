@@ -25,16 +25,13 @@ while True:
         continue
 
     if opcao == 1:
-        msg = gestor.carregar_datasets()
+        ok, msg = gestor.carregar_datasets()
         print(msg)
 
     elif opcao == 2:
-        paises = gestor.listar_paises()
-        if len(paises) == 0:
-            print("Nenhum país carregado. Executa primeiro a opção 1.")
-        else:
-            for pais in paises: 
-                    print(pais)
+        for pais in gestor.listar_paises():
+            print(pais)
+
     elif opcao == 3:
         pais = input("País: ")
         ano = int(input("Ano: "))
